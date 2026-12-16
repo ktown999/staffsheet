@@ -1,0 +1,4 @@
+# /staffsheet/robots.txt
+User-agent: *
+Allow: /
+Sitemap: https://ktown999.github.io/staffsheet/sitemap.xml

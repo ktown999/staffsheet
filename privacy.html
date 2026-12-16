@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보처리방침 — StaffSheet</title>
+<meta name="description" content="StaffSheet 개인정보처리방침. 매장 정보와 매뉴얼 항목은 브라우저 localStorage에만 저장되고 서버로 전송되지 않으며, 직원 개인정보를 수집하지 않습니다.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://ktown999.github.io/staffsheet/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StaffSheet">
+<meta property="og:url" content="https://ktown999.github.io/staffsheet/privacy.html">
+<meta property="og:title" content="개인정보처리방침 — StaffSheet">
+<meta property="og:description" content="매장 정보는 브라우저에만 저장되고 서버로 전송되지 않습니다. 직원 개인정보는 수집하지 않습니다.">
+<meta property="og:image" content="https://ktown999.github.io/staffsheet/assets/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="개인정보처리방침 — StaffSheet">
+<meta name="twitter:description" content="모든 값은 브라우저에만. 직원 개인정보는 수집하지 않습니다.">
+<meta name="twitter:image" content="https://ktown999.github.io/staffsheet/assets/og-1200x630.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23A8432B'/%3E%3Cpath d='M9 21.5h14M9 16h14M9 10.5h9' stroke='%23FFFDF8' stroke-width='2.1' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#F2EFE8;--panel:#FFFDF8;--line:#E1D9CA;--ink:#1D2321;--ink2:#5A625C;--ink3:#8B928B;--acc:#A8432B;--acc2:#F8E8E0;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Nanum Myeongjo",serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:840px;margin:0 auto;padding:0 22px}
+header{border-bottom:1px solid var(--line);background:rgba(255,255,255,.55)}
+.bar{display:flex;align-items:center;gap:12px;height:62px}
+.mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(160deg,#B9502F,#7E2E17);flex:none}
+.bname{font-family:var(--serif);font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+nav{margin-left:auto;display:flex;gap:14px;font-size:13px}
+nav a{color:var(--ink2);text-decoration:none}
+nav a:hover{color:var(--acc);text-decoration:underline}
+main{padding:34px 0 10px}
+h1{font-family:var(--serif);font-size:clamp(25px,3.4vw,34px);line-height:1.25;letter-spacing:-.02em;margin:0 0 6px;word-break:keep-all}
+.lead{color:var(--ink2);margin:0 0 22px;font-size:14px}
+h2{font-size:16.5px;margin:28px 0 8px;letter-spacing:-.01em}
+h3{font-size:14px;margin:18px 0 6px;color:var(--ink2)}
+p,li{font-size:14.5px;color:#243029}
+ul{padding-left:20px;margin:8px 0}
+li{margin:4px 0}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0}
+.box.acc{background:var(--acc2);border-color:rgba(168,67,43,.24)}
+.box b{color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);font-weight:650}
+code{font-family:var(--mono);font-size:12.5px;background:#EDE8DC;padding:1px 5px;border-radius:4px}
+.en{color:var(--ink2);font-size:13.5px;border-left:3px solid var(--line);padding-left:14px;margin:12px 0}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:22px 0 44px;font-size:12.5px;color:var(--ink3)}
+footer a{color:var(--ink2)}
+.frow{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:8px}
+.brandline{font-family:var(--serif);font-weight:700;color:var(--ink2);font-size:13.5px}
+a{color:var(--acc)}
+@media(max-width:520px){nav{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FFFDF8" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
+  <a class="bname" href="index.html">StaffSheet</a>
+  <nav><a href="index.html">도구 열기</a><a href="terms.html">이용약관</a><a href="mailto:bridgeco31@gmail.com">문의</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>개인정보처리방침</h1>
+  <p class="lead">시행일 2026-12-17 · 운영: 코어브릿지 COREBRIDGE · 문의 <a href="mailto:bridgeco31@gmail.com">bridgeco31@gmail.com</a> (전화 문의는 받지 않습니다)</p>
+
+  <div class="box acc">
+    <p><b>요약</b> — StaffSheet는 서버 없이 브라우저에서만 동작합니다. 매장 정보와 매뉴얼 항목은 이용자 브라우저의 저장소(localStorage)에만 저장되고 외부로 전송되지 않습니다. 이 도구는 <b>직원의 개인정보를 수집하지 않습니다</b>. 온보딩 카드의 사인란은 종이에 손으로 쓰는 빈칸이며, 앱에는 직원 이름·연락처·주민등록번호를 저장하는 입력란 자체가 없습니다.</p>
+  </div>
+
+  <h2>1. 수집하는 개인정보</h2>
+  <p>StaffSheet는 회원가입·로그인이 없고, 도구 사용 과정에서 개인정보를 수집·전송하지 않습니다. 쿠키, 접속 기록, 분석 도구(GA 등), 광고·추적 스크립트를 사용하지 않으며, 외부 서버로 나가는 요청이 0건입니다.</p>
+  <table>
+    <tr><th>구분</th><th>내용</th><th>처리 위치</th></tr>
+    <tr><td>매장 정보</td><td>상호, 업종, 주소, 매장 전화, 담당자 이름, 영업시간, 직원 수 등 이용자가 입력한 값</td><td>이용자 브라우저 localStorage</td></tr>
+    <tr><td>매뉴얼 항목</td><td>근무 수칙, 오픈·마감 항목, 응대 문장, 위생·안전 점검, 온보딩 항목, 비상 연락망</td><td>이용자 브라우저 localStorage</td></tr>
+    <tr><td>로고 이미지(선택)</td><td>이용자가 직접 고른 이미지 파일(300KB 이하)을 dataURL로 변환한 값</td><td>이용자 브라우저 localStorage</td></tr>
+    <tr><td>직원 개인정보</td><td><b>수집하지 않습니다.</b> 사인·교육 기록은 인쇄물에 손으로 기재</td><td>저장하지 않음</td></tr>
+    <tr><td>이메일 문의</td><td>이용자가 자발적으로 보낸 메일 주소·본문</td><td>문의 대응 목적으로만 사용</td></tr>
+  </table>
+
+  <h2>2. 보관과 파기</h2>
+  <ul>
+    <li>브라우저에 저장된 값은 <b>백업 탭 → 전체 삭제</b>로 언제든 직접 지울 수 있습니다. 브라우저 저장소를 비우거나 시크릿 창을 닫아도 삭제됩니다.</li>
+    <li>운영자는 이용자의 브라우저 저장소에 접근할 수 없습니다. 저장된 값을 서버로 보내는 기능은 없습니다.</li>
+    <li>이메일 문의는 처리 완료 후 1년 이내 파기하며, 법령상 보존이 필요한 경우 해당 기간 동안 보관합니다.</li>
+  </ul>
+
+  <h2>3. 백업 파일에 대한 주의</h2>
+  <p>백업 탭의 <b>JSON 내려받기</b>로 만든 파일에는 매장 정보와 매뉴얼 항목이 그대로 들어 있습니다. 이 파일은 이용자의 PC에 저장되며 운영자에게 전송되지 않습니다. 공용 PC에 두지 말고, 필요 없어지면 직접 삭제해 주세요. CSV 내보내기도 같은 내용을 담습니다.</p>
+
+  <h2>4. 제3자 제공·처리위탁</h2>
+  <p>제3자 제공과 처리위탁이 없습니다. 결제가 연결되면 결제대행사(Polar·Gumroad 등)의 정책이 별도로 적용되며, 그 시점에 본 방침을 개정해 고지합니다. 결제대행사는 결제 처리에 필요한 정보(이메일·결제수단)만 받습니다.</p>
+
+  <h2>5. 이용자의 권리</h2>
+  <ul>
+    <li>입력값의 조회·수정·삭제: 화면에서 직접 하거나 브라우저 저장소 삭제로 가능합니다.</li>
+    <li>문의 메일의 열람·삭제 요청: <a href="mailto:bridgeco31@gmail.com">bridgeco31@gmail.com</a></li>
+  </ul>
+
+  <h2>6. 인쇄물에 담기는 정보</h2>
+  <p>이용자가 인쇄하는 매뉴얼·카드에는 이용자가 입력한 매장 정보와 담당자 이름이 담깁니다. 인쇄물의 보관·게시·배포·파기는 전적으로 이용자(사업주)의 책임입니다. 직원의 이름·연락처·서명이 적힌 교육 기록은 개인정보에 해당할 수 있으므로, 잠금 보관과 보존기간 관리를 사업주가 직접 해 주세요.</p>
+
+  <h2>7. 문의처</h2>
+  <p>코어브릿지 COREBRIDGE · 이메일 <a href="mailto:bridgeco31@gmail.com">bridgeco31@gmail.com</a> (전화 문의는 받지 않습니다)</p>
+
+  <div class="en">
+    <b>English summary</b> — StaffSheet runs entirely in your browser. Store details and manual items you type are stored only in your browser's localStorage and are never sent anywhere. The app does not collect employee personal data: the onboarding signature column is a blank field you fill in on paper, and there is no field for employee names, phone numbers or national ID numbers. There are no accounts, cookies, analytics or third-party requests. Backup JSON files stay on your computer; delete them when no longer needed. Contact: bridgeco31@gmail.com.
+  </div>
+
+  <h2>8. 방침의 변경</h2>
+  <p>본 방침이 바뀌면 이 페이지에 시행일과 함께 게시합니다. 중요한 변경(결제 연결 등)은 도구 화면에도 안내합니다.</p>
+</main>
+
+<footer><div class="wrap">
+  <div class="frow">
+    <span class="brandline">코어브릿지 COREBRIDGE</span>
+    <span>대표님과 시장을 이어주는 핵심 파트너, 코어브릿지가 끝까지 책임지고 함께하겠습니다.</span>
+    <span><a href="mailto:bridgeco31@gmail.com">bridgeco31@gmail.com</a></span>
+    <span><a href="index.html">StaffSheet</a> · <a href="terms.html">이용약관</a></span>
+    <span>© 2026 COREBRIDGE. All rights reserved.</span>
+  </div>
+</div></footer>
+</body>
+</html>
