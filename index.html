@@ -54,6 +54,43 @@
   .btn.small,.btn.link,header.appbar button.btn,header.appbar a.brand{min-height:40px}
 }
 </style>
+<!-- COREBRIDGE P2 모바일 가독성 보완 (2026-12-19) — 안내 카드·잠금 카드 접기/요약 -->
+<style id="cb-p2-density">
+details.fold>summary,details.lockcard>summary{list-style:none;cursor:pointer}
+details.fold>summary::-webkit-details-marker,details.lockcard>summary::-webkit-details-marker{display:none}
+details.fold>summary:focus-visible,details.lockcard>summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:8px}
+details.fold>summary.fold-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:44px;margin:-4px 0 -2px}
+details.fold>summary .fold-h{margin:0;font-size:14.2px;line-height:1.3}
+details.fold>summary::after{content:"펼치기 \25BE";margin-left:auto;flex:none;font-size:12px;font-weight:700;color:var(--ink3);white-space:nowrap}
+details.fold[open]>summary::after{content:"접기 \25B4"}
+@media (min-width:641px){details.fold>summary::after{display:none}}
+details.lockcard>summary{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;min-height:48px;padding:12px 14px}
+details.lockcard>summary .lk-title{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700;line-height:1.3}
+details.lockcard>summary .lk-meta{font-size:12px;font-weight:500;color:var(--ink2);line-height:1.4}
+details.lockcard>summary::after{content:"펼치기 \25BE";margin-left:auto;flex:none;font-size:12px;font-weight:700;color:var(--acc3);white-space:nowrap}
+details.lockcard[open]>summary::after{content:"접기 \25B4"}
+details.lockcard .lock-body{padding:0 14px 14px}
+details.lockcard .lock-body>ul{margin-top:8px}
+@media (max-width:640px){
+  .wrap{padding-left:14px;padding-right:14px}
+  .hero{padding:18px 0 0}
+  .hero h1{font-size:25px;line-height:1.28}
+  .lede{margin-top:8px;font-size:14px;line-height:1.55}
+  .trust{margin-top:10px;gap:6px}
+  .trust li{padding:6px 9px}
+  .tabs{margin-top:14px}
+  .view{padding:12px 0 2px}
+  .grid{gap:12px}
+  .card{padding:14px 13px}
+  .card+.card{margin-top:10px}
+  .card-head{margin-bottom:2px}
+  .sub{font-size:12.5px;line-height:1.5}
+  .fields{gap:10px}
+  .card-head h2{font-size:15.5px}
+  .pricing{margin-top:18px;padding-top:16px}
+  .foot{padding:16px 0 28px}
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -133,7 +170,8 @@
               <label class="fld"><span>마감 시각</span><input class="inp" data-p="closeAt" maxlength="10" autocomplete="off" placeholder="21:00"></label>
             </div>
             <div class="card" style="margin-top:12px;background:var(--panel2);border-style:dashed">
-              <div class="card-head"><h3>매장 머리글 커스텀</h3><span class="badge" id="brandBadge">Pro</span></div>
+              <details class="fold" open>
+              <summary class="fold-head"><h3 class="fold-h">매장 머리글 커스텀</h3><span class="badge" id="brandBadge">Pro</span></summary>
               <div class="fields two">
                 <label class="fld"><span>로고 문자 (2~4자)</span><input class="inp" data-p="logo" maxlength="4" autocomplete="off" placeholder="예: 온천"></label>
                 <label class="fld"><span>머리글 색</span><select class="sel" data-p="theme" id="themeSel"></select></label>
@@ -144,6 +182,7 @@
                 <button class="btn small ghost" data-act="logo-clear" type="button">로고 이미지 지우기</button>
                 <span class="tiny" id="logoState">선택 안 함</span>
               </div>
+              </details>
             </div>
             <div class="toolbar inline" style="margin-top:12px">
               <button class="btn small" data-act="sample" type="button">예시 값 채우기</button>
@@ -201,18 +240,22 @@
         </div>
         <div>
           <div class="card">
-            <div class="card-head"><h2>이 섹션 쓰는 법</h2></div>
+            <details class="fold" open>
+              <summary class="fold-head"><h3 class="fold-h">이 섹션 쓰는 법</h3></summary>
             <ul class="tiny" style="padding-left:16px;display:grid;gap:7px;margin-top:8px">
               <li><b>10~12개</b>가 한 페이지에 가장 잘 읽힙니다. 그 이상이면 "돈·물건", "시간·출결"처럼 묶어서 나눠 보세요.</li>
               <li>금지형("하지 마라")보다 <b>행동형</b>("백룸에서 통화")이 지켜집니다.</li>
               <li>직원 할인·식사·휴게처럼 <b>돈이 걸린 규칙</b>은 숫자로 적어야 분쟁이 없습니다.</li>
               <li>법령이 정한 것(휴게시간 등)은 "법정 기준"임을 함께 적고, 최신 기준은 사장님이 확인하세요.</li>
             </ul>
+            </details>
           </div>
           <div class="card">
-            <div class="card-head"><h2>바로 인쇄</h2></div>
+            <details class="fold" open>
+              <summary class="fold-head"><h3 class="fold-h">바로 인쇄</h3></summary>
             <p class="sub">A4 매뉴얼 북에 이 섹션이 포함됩니다. Free는 이 섹션이 포함 섹션일 때만 나옵니다.</p>
             <div class="inline" style="margin-top:10px"><button class="btn small" data-act="go-print" type="button">인쇄 탭으로</button></div>
+            </details>
           </div>
         </div>
       </div>
@@ -251,7 +294,8 @@
         </div>
         <div>
           <div class="card">
-            <div class="card-head"><h2>루틴 설계 요령</h2></div>
+            <details class="fold" open>
+              <summary class="fold-head"><h3 class="fold-h">루틴 설계 요령</h3></summary>
             <ul class="tiny" style="padding-left:16px;display:grid;gap:7px;margin-top:8px">
               <li><b>오픈 7~9개, 마감 7~9개</b>가 실제로 지켜지는 상한입니다. 20개를 적으면 8개만 지켜집니다.</li>
               <li>시점은 <b>시계보다 "오픈 N분 전"</b>이 안전합니다. 영업시간이 바뀌어도 순서가 유지됩니다.</li>
@@ -259,11 +303,14 @@
               <li>마지막 항목은 <b>문단속·가스·전기</b>로 끝내고, 인수인계 한 줄을 남기세요.</li>
             </ul>
             <div class="statgrid" id="phaseStats" style="grid-template-columns:1fr 1fr 1fr"></div>
+            </details>
           </div>
           <div class="card">
-            <div class="card-head"><h2>A5 카드로</h2><span class="badge" id="cardBadge">Pro</span></div>
+            <details class="fold" open>
+              <summary class="fold-head"><h3 class="fold-h">A5 카드로</h3><span class="badge" id="cardBadge">Pro</span></summary>
             <p class="sub">오픈·마감 카드는 A5로 인쇄해 코팅하면 주방·카운터에 붙일 수 있습니다. 체크박스는 매일 지우개로 지워 쓰는 용도입니다.</p>
             <div class="inline" style="margin-top:10px"><button class="btn small" data-act="go-print" type="button">인쇄 탭으로</button></div>
+            </details>
           </div>
         </div>
       </div>
@@ -287,18 +334,22 @@
         </div>
         <div>
           <div class="card">
-            <div class="card-head"><h2>스크립트 원칙</h2></div>
+            <details class="fold" open>
+              <summary class="fold-head"><h3 class="fold-h">스크립트 원칙</h3></summary>
             <ul class="tiny" style="padding-left:16px;display:grid;gap:7px;margin-top:8px">
               <li><b>1문장 = 사과·확인</b>, <b>2문장 = 지금 해드릴 것</b>, <b>3문장 = 다음에 어떻게 되는지</b>.</li>
               <li>"규정상 안 됩니다"로 시작하면 대부분 싸움이 됩니다. <b>대안</b>을 먼저 말하세요.</li>
               <li>직원이 <b>스스로 판단하지 않아도 되는 선</b>을 정해 두세요. 환불·재시술은 "매니저 확인"으로 넘깁니다.</li>
               <li>위생·이물·부상 클레임은 <b>그 자리에서 매니저 호출</b>. 직원이 혼자 책임지지 않습니다.</li>
             </ul>
+            </details>
           </div>
           <div class="card">
-            <div class="card-head"><h2>알레르기 문의</h2><span class="badge">연결</span></div>
+            <details class="fold" open>
+              <summary class="fold-head"><h3 class="fold-h">알레르기 문의</h3><span class="badge">연결</span></summary>
             <p class="sub">메뉴별 알레르겐 표가 필요하면 AllergenSheet에서 A4 매트릭스·A5 카드를 만들고, 이 매뉴얼의 응대 문장에 "표를 보고 답한다"를 넣어 두세요.</p>
             <p class="tiny" style="margin-top:8px">이 도구는 알레르겐 표를 생성하지 않습니다.</p>
+            </details>
           </div>
         </div>
       </div>
@@ -336,17 +387,21 @@
         </div>
         <div>
           <div class="card">
-            <div class="card-head"><h2>안전 점검 요령</h2></div>
+            <details class="fold" open>
+              <summary class="fold-head"><h3 class="fold-h">안전 점검 요령</h3></summary>
             <ul class="tiny" style="padding-left:16px;display:grid;gap:7px;margin-top:8px">
               <li>체크 항목은 <b>하루 5~6개</b>로 유지하세요. 20개짜리 체크리스트는 첫 주만 지켜집니다.</li>
               <li>온도·시간 수치는 <b>기록이 남아야</b> 의미가 있습니다. "확인"이 아니라 "기록"으로 적으세요.</li>
               <li>사고 대응은 <b>순서</b>가 중요합니다: 안전 확보 → 119 → 매니저 → 기록.</li>
               <li>가스·전기 차단 위치를 인쇄물에 글로 남기면 신입도 새벽 마감에서 실수하지 않습니다.</li>
             </ul>
+            </details>
           </div>
           <div class="card">
-            <div class="card-head"><h2>법령·기준 안내</h2></div>
+            <details class="fold" open>
+              <summary class="fold-head"><h3 class="fold-h">법령·기준 안내</h3></summary>
             <div class="disc">식품위생법상 위생 기준, 산업안전보건법상 안전 조치, 지자체 점검 항목은 업종과 지역에 따라 다릅니다. 이 매뉴얼은 <b>매장 내부 교육용</b>이며 법정 점검 서류를 대신하지 않습니다.</div>
+            </details>
           </div>
         </div>
       </div>
@@ -376,13 +431,15 @@
         </div>
         <div>
           <div class="card">
-            <div class="card-head"><h2>첫날 설계</h2></div>
+            <details class="fold" open>
+              <summary class="fold-head"><h3 class="fold-h">첫날 설계</h3></summary>
             <ul class="tiny" style="padding-left:16px;display:grid;gap:7px;margin-top:8px">
               <li>첫날은 <b>6개 이하</b>. 그 이상은 기억에 남지 않습니다. 나머지는 1주·2주로 넘기세요.</li>
               <li>"확인 방법"은 <b>관찰 가능한 행동</b>으로: "이해했다"가 아니라 "연습 주문 3건".</li>
               <li>첫날 마지막 항목은 <b>질문 시간</b>으로 비워 두세요. 신입이 묻는 사람이 오래 일합니다.</li>
               <li>사인은 <b>교육자와 신입 양쪽</b>이 받습니다. 분쟁 때 남는 것은 기억이 아니라 종이입니다.</li>
             </ul>
+            </details>
           </div>
         </div>
       </div>
@@ -1183,12 +1240,15 @@ function renderSec(k){
     list.innerHTML="";
     list.style.display="none";
     if(addrow) addrow.style.display="none";
-    if(lock) lock.innerHTML='<div class="lockcard"><h3>여기부터는 Pro입니다 <span class="badge">잠김</span></h3>'
+    if(lock) lock.innerHTML='<details class="lockcard">'
+      +'<summary><span class="lk-title">여기부터는 Pro입니다 <span class="badge">잠김</span></span>'
+      +'<span class="lk-meta">'+esc(secMeta(k).name)+' 항목 '+st[k].length+'개 저장됨</span></summary>'
+      +'<div class="lock-body">'
       +'<p class="sub">프리셋으로 불러온 문장은 이미 저장돼 있습니다. 열기만 하면 그대로 인쇄하고 고칠 수 있습니다.</p>'
       +'<ul><li>이 매장의 '+esc(secMeta(k).name)+' 항목 <b>'+st[k].length+'개</b>가 저장되어 있습니다</li>'
       +'<li>무료 인쇄물에는 두 섹션만 담깁니다 — 매장 탭에서 어느 두 개를 담을지 고를 수 있습니다</li></ul>'
       +'<div class="inline"><button class="btn small primary" data-act="activate" type="button">Pro 코드 입력</button>'
-      +'<a class="btn small ghost" href="'+reserveHref()+'">이메일로 Pro 예약</a></div></div>';
+      +'<a class="btn small ghost" href="'+reserveHref()+'">이메일로 Pro 예약</a></div></div></details>';
     updateSecCount(k);
     return;
   }
@@ -2198,6 +2258,16 @@ window.CB_KMONG = {
   if (window.MutationObserver && document.documentElement) {
     new MutationObserver(sync).observe(document.documentElement, { childList: true, subtree: true });
   }
+})();
+</script>
+<!-- COREBRIDGE P2: 모바일(640px 이하)에서는 안내 카드 접힌 상태로 시작 -->
+<script id="cb-p2-fold">
+(function(){
+  try{
+    if(!(window.matchMedia && window.matchMedia('(max-width:640px)').matches)) return;
+    var ds=document.querySelectorAll('details.fold[open]');
+    for(var i=0;i<ds.length;i++) ds[i].removeAttribute('open');
+  }catch(e){}
 })();
 </script>
 </body>
